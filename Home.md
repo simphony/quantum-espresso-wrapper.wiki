@@ -171,11 +171,20 @@ If tpiba OR crystal OR tpiba_b OR crystal_b OR tpiba_c OR crystal_c:
 specify the number of k points, and add all the k points to the simulation with
 a vector (specifying their position) and their weight/value as following:
 ```
--  qe.K_POINT cuds object:
+- Cuds object:
+  type: qe.Simulation
+   |_Relationship qe.HAS_PART:
+     -  qe.K_POINTS cuds object:
+     .  vector6: [7. 7. 7. 0. 0. 0.]
+     .  unit: automatic
+```
+or alternatively
+```
+     -  qe.K_POINT cuds object:
      .  value: 3
      .  vector: [0. 0. 0.]
      .  unit: tpiba
--  qe.K_POINT cuds object:
+     -  qe.K_POINT cuds object:
      .  value: 1
      .  vector: [1. 0. 0.5]
      .  unit: tpiba
@@ -219,11 +228,16 @@ lattice vectors in units of the lattice parameter (either celldm(1) or A).
 
 How this looks in cuds:
 ```
--  qe.CellParams cuds object:
-.  unit: alat
-.  tensor2: [[0.5 0.5 0.]
-             [0.5 0. 0.5]
-             [0. 0.5 0.5]]
+- Cuds object:
+  type: qe.Simulation
+   |_Relationship qe.HAS_PART:
+     -  qe.Cell cuds object:
+     .   |_Relationship qe.HAS_PART:
+           -  qe.CellParams cuds object:
+           .  unit: alat
+           .  tensor2: [[0.5 0.5 0.]
+                        [0.5 0. 0.5]
+                        [0. 0.5 0.5]]
 ```
 
 ***
@@ -236,10 +250,12 @@ How this looks in cuds:
 Unimplemented as of yet.
 
 ***
+```
 [ ATOMIC_FORCES
    label_1 Fx(1) Fy(1) Fz(1)
    .....
    label_n Fx(n) Fy(n) Fz(n) ]
+```
 Unimplemented as of yet.
 
 
