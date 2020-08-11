@@ -84,6 +84,15 @@ with 0 signifying that coordinate cannot change, and 1 that the coordinate is va
 Only relevant in molecular dynamics or structural optimization calculations.
 With crystal_sg atomic coordinates the constraints are copied in all equivalent atoms.
 
+Here's what it looks like in cuds:
+```
+-  qe.Atom cuds object:
+   |_Relationship qe.HAS_PART:
+     -  qe.Position cuds object:
+        unit: crystal
+        vector: [0. 0. 0.]
+```
+Don't forget that each `qe.Atom` object has to be related with `qe.Element`, as seen previously.
 ***
 
 ```
@@ -218,9 +227,10 @@ How this looks in cuds:
 Unimplemented as of yet.
 
 ***
-
 [ ATOMIC_FORCES
    label_1 Fx(1) Fy(1) Fz(1)
    .....
    label_n Fx(n) Fy(n) Fz(n) ]
+Unimplemented as of yet.
+
 
