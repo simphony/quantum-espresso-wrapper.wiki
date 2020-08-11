@@ -34,13 +34,17 @@ ATOMIC_SPECIES
 Not optional. Each atom in the unit cell, their mass, and their pseudopotential file.
 Structure is as follows:
 ```
--  qe.Element cuds object named <Element Name>:
-        |_Relationship qe.HAS_PART:
-        -  qe.Atom cuds object:
-        -  qe.Mass cuds object:
-        .  value: 28.085
-        .  unit: amu
-        -  qe.PSEUDOPOTENTIAL cuds object named <Pseudopotential file name>:
+- Cuds object:
+  type: qe.Simulation
+   |_Relationship qe.HAS_PART:
+     -  qe.Element cuds object named <Si>:
+     .   |_Relationship qe.HAS_PART:
+     .     -  qe.Atom cuds object:
+     .     .  (already printed)
+     .     -  qe.Mass cuds object:
+     .     .  value: 28.085
+     .     .  unit: amu
+     .     -  qe.PSEUDOPOTENTIAL cuds object named <Si.pbe-n-kjpaw_psl.1.0.0.UPF>:
 ```
 
 ***
@@ -86,11 +90,16 @@ With crystal_sg atomic coordinates the constraints are copied in all equivalent 
 
 Here's what it looks like in cuds:
 ```
--  qe.Atom cuds object:
+- Cuds object:
+  type: qe.Simulation
    |_Relationship qe.HAS_PART:
-     -  qe.Position cuds object:
-        unit: crystal
-        vector: [0. 0. 0.]
+     -  qe.Cell cuds object:
+     .   |_Relationship qe.HAS_PART:
+     .     -  qe.Atom cuds object:
+     .     .   |_Relationship qe.HAS_PART:
+     .     .     -  qe.Position cuds object:
+     .     .        unit: alat
+     .     .        vector: [0. 0. 0.]
 ```
 Don't forget that each `qe.Atom` object has to be related with `qe.Element`, as seen previously.
 ***
