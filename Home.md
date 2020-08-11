@@ -22,6 +22,7 @@ Welcome to the quantum-espresso-wrapper wiki!
     ...
 /
 ```
+These cards are set up with the bare minimum to run Quantum ESPRESSO with. Currently, there is no support for a cuds version of the other parameters, so these have to be specified manually when running the simulation.
 
 ***
 
