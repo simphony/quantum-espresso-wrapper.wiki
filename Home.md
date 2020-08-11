@@ -53,9 +53,7 @@ ATOMIC_POSITIONS { alat | bohr | crystal | angstrom | crystal_sg }
 alat:
 atomic positions are in cartesian coordinates, in
 units of the lattice parameter (either celldm(1)
-or A). If no option is specified, 'alat' is assumed;
-not specifying units is DEPRECATED and will no
-longer be allowed in the future
+or A). 
             
 bohr:
 atomic positions are in cartesian coordinate,
@@ -86,4 +84,42 @@ with 0 signifying that coordinate cannot change, and 1 that the coordinate is va
 Only relevant in molecular dynamics or structural optimization calculations.
 With crystal_sg atomic coordinates the constraints are copied in all equivalent atoms.
 
+
+
+***
+```
+[ OCCUPATIONS
+   f_inp1(1)  f_inp1(2)  f_inp1(3) ... f_inp1(10)
+   f_inp1(11) f_inp1(12) ... f_inp1(nbnd)
+ [ f_inp2(1)  f_inp2(2)  f_inp2(3) ... f_inp2(10)
+   f_inp2(11) f_inp2(12) ... f_inp2(nbnd) ] ]
+```
+
+It is unlikely that this feature will be implemented, as there is insufficient documentation 
+online to implement it in this wrapper.
+
+***
+```
+CELL_PARAMETERS { alat | bohr | angstrom }
+   v1(1) v1(2) v1(3) ... 1st lattice vector
+   v2(1) v2(2) v2(3) ... 2nd lattice vector
+   v3(1) v3(2) v3(3) ... 3rd lattice vector
+```
+This is only in case `self.params["SYSTEM]["ibrav] == 0`  
+Otherwise, symmetries and space groups will be used (still to be implemented)
+
+bohr / angstrom: 
+lattice vectors in bohr-radii / angstrom.
+
+alat (default): 
+lattice vectors in units of the lattice parameter (either celldm(1) or A).
+
+How this looks in cuds:
+```
+-  qe.CellParams cuds object:
+.  unit: alat
+.  tensor2: [[0.5 0.5 0.]
+             [0.5 0. 0.5]
+             [0. 0.5 0.5]]
+```
 
