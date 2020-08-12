@@ -46,4 +46,30 @@ The problem with params is that there are a lot of them in the documentation, an
 session._run(simulation = sim, prefix = 'bla', command_type = 'foo', CARDNAME2 = {'spam': 1, eggs: 0})
 ```
 
+Also, don't forget to call `super()._create_input(sim, **kwargs)` at the end.
+
+Some commands run only in terminal, such as `ev.x`. The way this is currently managed is through `pexpect` and done manually, but a better solution to this is in the works.  
+
+Now, let's focus on _update_cuds. This is a more complicated issue, as you may need to modify `ontology.qe.yml` to satisfy your needs. The general aim of this is to update the structure if information about the simulation has changed or has been added.  
+
+In general, an output file will be created by the command, which can be added the simulation by calling `super()._update_cuds(sim)` at the end of your `_update_cuds` method. Most commands also produce other files, such as `pp.x` which produces `.xsf` files. If the command in question has a custom file like this, your best bet is to add it to the ontology.  
+
+To parse the information from the output file (if it is worth doing so), the approach taken in previous cases is:
+```
+with open(self._file_path_root + self._session._output_file, 'r') as file:
+    lines = file.readlines()
+    for i, line in enumerate(lines):
+        if condition:
+            value = type(line.split(x))
+    if sim.get(oclass = oclass_of_cuds_object):
+        sim.get(oclass = oclass_of_cuds_object)[0].value = value
+        sim.get(oclass = oclass_of_cuds_object)[0].unit = unit
+    else:
+        sim.add(oclass(value = value, unit = unit))
+```
+Of course, this is where you'll have to be a bit creative. But the general concept is to find the information in the output file, find where that information belongs in the cuds structure, and update the structure to match the information in the output file.
+
+
+
+
 
