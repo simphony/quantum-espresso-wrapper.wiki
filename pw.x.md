@@ -255,4 +255,13 @@ Unimplemented as of yet.
 ```
 Unimplemented as of yet.
 
+### `calculation = 'scf'`
+
+The default calculation. Nothing is necessary besides what is detailed above.
+
+### `calculation = `'bands'`
+
+For this, you need to specify nbnd in SYSTEM **kwargs. Manual K_POINTs are also a good idea, such as crystal_b. The value represents how many points along the path are calculated.
+
+
 
