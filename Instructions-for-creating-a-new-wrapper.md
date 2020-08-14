@@ -69,7 +69,47 @@ with open(self._file_path_root + self._session._output_file, 'r') as file:
 ```
 Of course, this is where you'll have to be a bit creative. But the general concept is to find the information in the output file, find where that information belongs in the cuds structure, and update the structure to match the information in the output file.
 
+***
 
-
+Some of the programs you can work with, such as `plotband.x` and `ev.x` normally require the user to interact via the command line. Luckily, I have created an easy way to get around this using `pexpect`. All that needs to be done in this case is to create the right `self.params`. The way I structured it is that `pexpect` expects the key, and inputs the value into the command prompt. 
+Of course, it may be also necessary to create an input file for this as well.  
+For example, let's take a look at evUtils:
+```
+class evUtils(cliUtils):
+```
+Note that it's a subclass of `cliUtils`.
+```
+    def _create_input(self, sims, **kwargs):
+        with open(self._file_path_root + self._session._input_file, "w+") as f:
+                for s in sims:
+                    total_energy = simple_search.find_cuds_objects_by_oclass(oclass = QE.TotalEnergy, root = s, rel = QE.HAS_PART)[0].value
+                    volume = simple_search.find_cuds_objects_by_oclass(oclass = QE.Volume, root = s, rel = QE.HAS_PART)[0].value
+                    f.write(f"{volume} {total_energy}\n")
+```
+This is just writing stuff to the input file.
+```
+        self.params = {
+            "Lattice parameter": "au",
+            "type": "noncubic",
+            "equation of state": self._session._calculation_type,
+            "Input": self._file_path_root + self._session._input_file,
+            "Output": self._file_path_root + self._session._output_file,
+        }
+```
+Here, we define the params. In the command line, it might look like the following:
+```
+mathiasd@DESKTOP-Q0KD8FL:/mnt/c/IWM/quantum-espresso-wrapper$ ev.x
+     Lattice parameter or Volume are in (au, Ang) > au
+     Enter type of bravais lattice (fcc, bcc, sc, noncubic) > noncubic
+     Enter type of equation of state :
+     1=birch1, 2=birch2, 3=keane, 4=murnaghan > 1
+     Input file > si.ev1.in
+     Output file > si.ev1.out
+```
+So as you can see, we cleverly choose things to `expect` that also indicate succinctly what the user has to input.
+```
+        super()._create_input(sims, **kwargs)
+```
+This part updates the params with kwargs from the user's input in case they wish to change something about it.
 
 
